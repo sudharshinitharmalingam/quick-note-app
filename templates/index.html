@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quick Note Application</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f5fa;
+            margin: 0;
+            padding: 25px;
+        }
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+        h1 { text-align: center; color: #263b63; }
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .note {
+            background: #f1f5f9;
+            padding: 15px;
+            margin-top: 12px;
+            border-radius: 8px;
+            overflow-wrap: anywhere;
+        }
+        a { margin-right: 12px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📝 Quick Note Application</h1>
+    <p>Write and save your notes below.</p>
+
+    <form method="POST">
+        <textarea name="note" rows="4"
+            placeholder="Write your note here..."
+            required></textarea>
+        <br><br>
+        <button type="submit">Save Note</button>
+    </form>
+
+    <h2>Your Saved Notes</h2>
+
+    {% for note in notes %}
+    <div class="note">
+        <p>{{ note['content'] }}</p>
+        <a href="{{ url_for('edit', note_id=note['id']) }}">Edit</a>
+        <a href="{{ url_for('delete', note_id=note['id']) }}"
+           onclick="return confirm('Delete this note?')">
+           Delete
+        </a>
+    </div>
+    {% else %}
+    <p>No notes saved yet.</p>
+    {% endfor %}
+</div>
+</body>
+</html>
